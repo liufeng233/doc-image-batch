@@ -1,0 +1,14 @@
+# doc-image-batch — Python dependencies
+# Installed by scripts/install.sh into ./.venv
+
+# Batch document -> Markdown (Microsoft, MIT)
+markitdown[pdf,docx,pptx,xlsx]>=0.1.1
+
+# Fast PDF page rendering + embedded image extraction
+pymupdf>=1.24.0
+
+# AI background removal (CPU) for batch image processing
+rembg[cpu,cli]>=2.0.50
+
+# Image processing / contact sheets
+Pillow>=10.0.0

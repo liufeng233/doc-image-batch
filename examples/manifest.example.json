@@ -1,0 +1,355 @@
+{
+  "_comment": "Example outputs of the three scripts in doc-image-batch. Each script writes its own manifest file next to its outputs: doc_manifest.json, pages_manifest.json, images_manifest.json. This file shows one realistic example of each.",
+  "doc_manifest.json": {
+    "generator": "doc-image-batch/doc_to_md.py",
+    "version": "1.0.0",
+    "generated_at": "2026-12-19T18:16:13+00:00",
+    "input": "docs/",
+    "out_dir": "out/md",
+    "options": {
+      "recursive": true,
+      "combine": true,
+      "combine_name": "combined.md",
+      "skip_existing": true,
+      "max_chars": 120,
+      "extract_images": true,
+      "min_image_px": 32
+    },
+    "summary": {
+      "total": 3,
+      "ok": 2,
+      "skipped": 0,
+      "errors": 1,
+      "total_chars": 693,
+      "total_images": 1,
+      "elapsed_seconds": 1.61
+    },
+    "combined": "combined.md",
+    "items": [
+      {
+        "input": "docs/report.pdf",
+        "input_relative": "report.pdf",
+        "output": "report.md",
+        "status": "skipped",
+        "chars": 445,
+        "output_chars": 445,
+        "truncated": false,
+        "omitted_chars": 0,
+        "images": [
+          {
+            "page": 1,
+            "xref": 9,
+            "file": "report_images/page001_img01.png",
+            "width": 640,
+            "height": 400,
+            "ext": "png",
+            "bytes": 4590
+          }
+        ],
+        "error": null,
+        "elapsed_ms": 316
+      },
+      {
+        "input": "docs/page.html",
+        "input_relative": "page.html",
+        "output": "page.md",
+        "status": "skipped",
+        "chars": 248,
+        "output_chars": 248,
+        "truncated": false,
+        "omitted_chars": 0,
+        "images": [],
+        "error": null,
+        "elapsed_ms": 0
+      },
+      {
+        "input": "docs/broken.pdf",
+        "input_relative": "broken.pdf",
+        "output": "broken.md",
+        "status": "error",
+        "chars": 0,
+        "output_chars": 0,
+        "truncated": false,
+        "omitted_chars": 0,
+        "images": [],
+        "error": "FileConversionException: File conversion failed after 1 attempts:\n - PdfConverter threw PDFSyntaxError with message: No /Root object! - Is this really a PDF?\n",
+        "elapsed_ms": 4
+      }
+    ]
+  },
+  "pages_manifest.json": {
+    "generator": "doc-image-batch/pdf_to_images.py",
+    "version": "1.0.0",
+    "generated_at": "2026-12-19T18:15:21+00:00",
+    "out_dir": "out/pages",
+    "options": {
+      "pages": "1-3",
+      "dpi": 120,
+      "format": "png",
+      "quality": 90,
+      "prefix": "page_",
+      "recursive": false,
+      "skip_existing": false
+    },
+    "summary": {
+      "total_pdfs": 1,
+      "ok": 1,
+      "errors": 0,
+      "pages_rendered": 3,
+      "elapsed_seconds": 0.16
+    },
+    "pdfs": [
+      {
+        "input": "docs/report.pdf",
+        "output_dir": "out/pages",
+        "status": "ok",
+        "page_count": 3,
+        "pages_requested": "1-3",
+        "pages": [
+          {
+            "page": 1,
+            "file": "page_001.png",
+            "width": 992,
+            "height": 1404,
+            "bytes": 35980,
+            "dpi": 120,
+            "skipped": false
+          },
+          {
+            "page": 2,
+            "file": "page_002.png",
+            "width": 992,
+            "height": 1404,
+            "bytes": 26629,
+            "dpi": 120,
+            "skipped": false
+          },
+          {
+            "page": 3,
+            "file": "page_003.png",
+            "width": 992,
+            "height": 1404,
+            "bytes": 36238,
+            "dpi": 120,
+            "skipped": false
+          }
+        ],
+        "error": null,
+        "elapsed_ms": 77
+      }
+    ]
+  },
+  "images_manifest.json": {
+    "generator": "doc-image-batch/image_batch.py",
+    "version": "1.0.0",
+    "generated_at": "2026-12-19T18:15:49+00:00",
+    "input": [
+      "photos/"
+    ],
+    "out_dir": "out/images",
+    "options": {
+      "cutout": true,
+      "model": "u2net",
+      "alpha_matting": false,
+      "post_process_mask": false,
+      "trim": true,
+      "trim_mode": "auto",
+      "trim_tolerance": 12,
+      "trim_alpha_threshold": 8,
+      "trim_pad": 0,
+      "resize": null,
+      "max_side": null,
+      "aspect": "1:1",
+      "fit": "contain",
+      "allow_upscale": false,
+      "bg": null,
+      "format": "png",
+      "quality": 90,
+      "prefix": "",
+      "recursive": false,
+      "skip_existing": false,
+      "contact_sheet": "/workspace/.dib_test/out/images/contact_sheet.png",
+      "contact_cols": null,
+      "thumb_size": 320
+    },
+    "summary": {
+      "total": 3,
+      "ok": 3,
+      "skipped": 0,
+      "errors": 0,
+      "elapsed_seconds": 1.79
+    },
+    "contact_sheet": {
+      "path": "out/images/contact_sheet.png",
+      "width": 684,
+      "height": 744,
+      "columns": 2,
+      "rows": 2,
+      "cells": 3,
+      "thumb": 320,
+      "bytes": 222599
+    },
+    "contact_sheet_path": "contact_sheet.png",
+    "items": [
+      {
+        "input": "photos/face_eat.jpg",
+        "input_relative": "face_eat.jpg",
+        "output": "face_eat.png",
+        "status": "ok",
+        "format": "png",
+        "operations": [
+          "cutout",
+          "trim",
+          "resize",
+          "convert:png"
+        ],
+        "source": {
+          "width": 420,
+          "height": 520,
+          "mode": "RGB"
+        },
+        "result": {
+          "width": 504,
+          "height": 504,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "bytes": 171215
+        },
+        "cutout": {
+          "model": "u2net",
+          "alpha_matting": false
+        },
+        "trim": {
+          "applied": true,
+          "mode": "alpha",
+          "bbox": [
+            0,
+            16,
+            420,
+            520
+          ]
+        },
+        "canvas": {
+          "width": 504,
+          "height": 504,
+          "fit": "contain",
+          "aspect": "1:1",
+          "resize": null,
+          "max_side": null
+        },
+        "background": {
+          "mode": "transparent",
+          "color": null
+        },
+        "error": null,
+        "elapsed_ms": 453
+      },
+      {
+        "input": "photos/face_front.jpg",
+        "input_relative": "face_front.jpg",
+        "output": "face_front.png",
+        "status": "ok",
+        "format": "png",
+        "operations": [
+          "cutout",
+          "trim",
+          "resize",
+          "convert:png"
+        ],
+        "source": {
+          "width": 400,
+          "height": 460,
+          "mode": "RGB"
+        },
+        "result": {
+          "width": 412,
+          "height": 412,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "bytes": 123337
+        },
+        "cutout": {
+          "model": "u2net",
+          "alpha_matting": false
+        },
+        "trim": {
+          "applied": true,
+          "mode": "alpha",
+          "bbox": [
+            0,
+            48,
+            400,
+            460
+          ]
+        },
+        "canvas": {
+          "width": 412,
+          "height": 412,
+          "fit": "contain",
+          "aspect": "1:1",
+          "resize": null,
+          "max_side": null
+        },
+        "background": {
+          "mode": "transparent",
+          "color": null
+        },
+        "error": null,
+        "elapsed_ms": 373
+      },
+      {
+        "input": "photos/mascot.jpg",
+        "input_relative": "mascot.jpg",
+        "output": "mascot.png",
+        "status": "ok",
+        "format": "png",
+        "operations": [
+          "cutout",
+          "trim",
+          "resize",
+          "convert:png"
+        ],
+        "source": {
+          "width": 667,
+          "height": 1187,
+          "mode": "RGB"
+        },
+        "result": {
+          "width": 969,
+          "height": 969,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "bytes": 445223
+        },
+        "cutout": {
+          "model": "u2net",
+          "alpha_matting": false
+        },
+        "trim": {
+          "applied": true,
+          "mode": "alpha",
+          "bbox": [
+            0,
+            184,
+            667,
+            1153
+          ]
+        },
+        "canvas": {
+          "width": 969,
+          "height": 969,
+          "fit": "contain",
+          "aspect": "1:1",
+          "resize": null,
+          "max_side": null
+        },
+        "background": {
+          "mode": "transparent",
+          "color": null
+        },
+        "error": null,
+        "elapsed_ms": 780
+      }
+    ]
+  }
+}

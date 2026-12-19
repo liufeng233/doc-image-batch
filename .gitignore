@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local outputs (keep the repo free of heavy media / test artifacts)
+out/
+tmp/
+test_out/
+doc_md_out/
+pages_out/
+image_out/
+*.tmp
+*.log
